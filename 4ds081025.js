@@ -9,13 +9,20 @@ var popupUrlsByRegion = {
     "https://invl.io/clnsckw",
     "https://vt.tokopedia.com/t/ZS9SMrpS9Vab8-dQjYZ/",
     "https://vt.tokopedia.com/t/ZS9BwY4dLVhDp-z4opa/",
-    "https://blog.vctria.com/2026/10/lost-manga-panel-comicscan-finds-its.html"
+    "https://blog.vctria.com/2026/10/lost-manga-panel-comicscan-finds-its.html",
+    "https://uplcm.com/4/10581428"
   ],
   SG: [
-    "https://invl.me/cloc3fv"
+    "https://invl.me/cloc3fv",
+    "https://uplcm.com/4/10581428"
   ],
   MY: [
-    "https://invl.me/cloc3gu"
+    "https://invl.me/cloc3gu",
+    "https://uplcm.com/4/10581428"
+  ],
+  // GLOBAL = untuk negara lain di luar daftar di atas
+  GLOBAL: [
+    "https://uplcm.com/4/10581428"
   ]
 };
 
@@ -36,7 +43,7 @@ detectCountry();
 
 function openPopup() {
   if (!visitorCountry) { detectCountry(); return; }
-  var urls = popupUrlsByRegion[visitorCountry];
+  var urls = popupUrlsByRegion[visitorCountry] || popupUrlsByRegion.GLOBAL;
   if (!urls || urls.length === 0) return;
   var currentTime = new Date().getTime();
   if (currentTime - lastPopupTime >= 600000) {

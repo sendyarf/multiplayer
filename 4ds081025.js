@@ -15,7 +15,7 @@ var popupUrlsByRegion = {
     "https://invl.me/cloc3fv"
   ],
   MY: [
-    // tambahkan link Malaysia di sini
+    "https://invl.me/cloc3gu"
   ]
 };
 
